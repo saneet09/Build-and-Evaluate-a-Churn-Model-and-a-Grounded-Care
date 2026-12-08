@@ -1,0 +1,10 @@
+# requred python vesion
+brew install python@3.12
+# Activate environment
+source .venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Generate synthetic data
+python generate_data.py

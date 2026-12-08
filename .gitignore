@@ -1,0 +1,23 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+
+# SQLite database
+data/care.db
+
+# Editor and operating system files
+.DS_Store
+.vscode/
+
+# Temporary files
+*.log
+.pytest_cache/
