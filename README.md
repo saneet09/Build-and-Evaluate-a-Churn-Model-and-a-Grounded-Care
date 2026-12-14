@@ -21,19 +21,19 @@ How to run Part B** \
 -python build_db.py <br>
 -python run_queries.py \
 -cp outputs/sql_q09_features.csv outputs/subscriber_features.csv (or Copy-Item on Windows) \
--python part_b_reconcile.py \
+-python part_b_reconcile.py <br>
 
-B-1 \
+B-1 <br>
 Q07 and Q08 on 100 million rows the engine i will pick is DuckDB is typically preferred for analytical window queries and large columnar/in-memory scans or SQLite if kept strictly on-disk/single-file—explain.
 
-B-2 \
+B-2 <br>
 Use UNION ALL when counting total category-ticket occurrences or preserving duplicates, and UNION when counting distinct entities.
 
-**Part C ** \
-**How to run Part C**  \
+**Part C ** <br>
+**How to run Part C**  <br>
 
--python part_c_stats.py \
--pytest -q tests/test_charts.py | tee outputs/pytest_charts.txt \
+-python part_c_stats.py <br>
+-pytest -q tests/test_charts.py | tee outputs/pytest_charts.txt <br>
 
 
 
