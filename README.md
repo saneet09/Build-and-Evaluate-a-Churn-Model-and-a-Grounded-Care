@@ -16,8 +16,8 @@ Left unaddressed, 60 rows with missing monthly charges and 8 rows with non-posit
 A-2
 We chose the median charge within each plan, which achieved a mean absolute error of about 50.25 Rupees per subscriber in the imputation experiment. Using the overall mean (about 194.38 Rupees) or overall median (about 187.15 Rupees) would have cost roughly 144.13 Rupees or 136.90 Rupees more in average error per imputed subscriber because plan prices span a wide range from 299 Rupees up to 1,199 Rupees before add-on charges
 
-Part B
-How to run Part B
+**Part B
+How to run Part B**
 -python build_db.py
 -python run_queries.py
 -cp outputs/sql_q09_features.csv outputs/subscriber_features.csv (or Copy-Item on Windows)
@@ -29,6 +29,10 @@ Q07 and Q08 on 100 million rows the engine i will pick is DuckDB is typically pr
 B-2
 Use UNION ALL when counting total category-ticket occurrences or preserving duplicates, and UNION when counting distinct entities.
 
+**Part C **
+**How to run Part C**
+-python part_c_stats.py
+-pytest -q tests/test_charts.py | tee outputs/pytest_charts.txt
 
 
 
