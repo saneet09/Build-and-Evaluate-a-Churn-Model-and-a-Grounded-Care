@@ -18,7 +18,7 @@ We chose the median charge within each plan, which achieved a mean absolute erro
 \
 **Part B \
 How to run Part B** \
--python build_db.py  \ 
+-python build_db.py \ 
 -python run_queries.py \
 -cp outputs/sql_q09_features.csv outputs/subscriber_features.csv (or Copy-Item on Windows) \
 -python part_b_reconcile.py \
