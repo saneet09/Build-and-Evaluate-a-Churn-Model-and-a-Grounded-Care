@@ -30,7 +30,8 @@ B-2
 Use UNION ALL when counting total category-ticket occurrences or preserving duplicates, and UNION when counting distinct entities.
 
 **Part C **
-**How to run Part C**
+**How to run Part C** 
+
 -python part_c_stats.py
 -pytest -q tests/test_charts.py | tee outputs/pytest_charts.txt
 
