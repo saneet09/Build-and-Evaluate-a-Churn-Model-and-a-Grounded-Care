@@ -31,9 +31,27 @@ Use UNION ALL when counting total category-ticket occurrences or preserving dupl
 
 **Part C ** <br>
 **How to run Part C**  <br>
-
 -python part_c_stats.py <br>
 -pytest -q tests/test_charts.py | tee outputs/pytest_charts.txt <br>
+
+
+**C-1** <br>
+**T1** H0 states the mean resolution time for closed tickets is 24 hours, and H1 states it is not 24 hours. A one-sample t-test is used because we are comparing one sample mean against a fixed target value rather than two groups or counts <br>
+**T2** H0 states weekday and weekend closed tickets have the same mean resolution time, and H1 states their means differ. A two-sample comparison is used because we are comparing two independent ticket groups on a continuous metric. <br>
+**T3** H0 states the mean difference (hours_before - hours_after) across the 30 agents is 0, and H1 states the mean difference is not 0. A paired t-test is used because the before and after measurements come from the same 30 agents rather than independent groups. <br>
+**T4** H0 states mean resolution time is equal across Bengaluru, Delhi, Hyderabad, and Mumbai, and H1 states at least one city differs. One-way ANOVA is used rather than a two-group test because there are four independent city groups compared on a continuous mean. <br>
+**T5** H0 states support channel mix is independent of the four metro cities, and H1 states channel mix depends on city. A chi-square test of independence is used because both city and channel are categorical counts in a contingency table rather than continuous means.
+
+**C-2**
+In the error-rate simulation, the measured Type I error rate when the true mean is 24 stays close to the nominal 0.05 level at both sample size 40 (around 0.0685) and sample size 160 (around 0.0555). At a true mean of 28 hours, statistical power rises from about 0.26 with 40 tickets to about 0.8915 with 160 tickets. Moving from 40 to 160 tickets per study costs 120 extra tickets per study, or 240 extra tickets when comparing the two scenarios at a true mean of 28 hours.
+
+**C-3**
+Aimed at regional care leads, the city bar chart shows that average resolution time across the four metro cities sits around 26 hours—highest in Hyderabad at roughly 30.1 hours and lowest in Bengaluru at roughly 23.5 hours—and a bar chart anchored at zero suits comparing discrete city averages directly. Aimed at care operations analysts, the resolution histogram shows that across 3,492 closed tickets (median 21.9 hours, mean 26.07 hours, positive skew around 2.06), most tickets resolve relatively quickly while a long right tail stretches much higher, and a histogram suits showing the shape and spread of a continuous distribution.
+
+**C-4**
+For sending slow tickets to manual review, the 1.5 times interquartile range rule flags about 160 tickets. A stricter 3.0 times interquartile range rule flags only about 34 tickets, saving review effort but missing around 126 moderately slow tickets that could still point to stalled cases. Conversely, a looser 1.0 times interquartile range rule flags about 254 tickets, catching more slow cases at the cost of reviewing roughly 94 extra tickets.
+
+
 
 
 
