@@ -5,7 +5,7 @@ Build and Evaluate — deliver a working solution with measurable outcomes and d
 
 
 Part A \
-How to run Part A \
+How to run Part A? \
 -python generate_data.py \
 -python part_a_ingest.py \
 -python schema_check.py \
@@ -17,7 +17,7 @@ A-2 \
 We chose the median charge within each plan, which achieved a mean absolute error of about 50.25 Rupees per subscriber in the imputation experiment. Using the overall mean (about 194.38 Rupees) or overall median (about 187.15 Rupees) would have cost roughly 144.13 Rupees or 136.90 Rupees more in average error per imputed subscriber because plan prices span a wide range from 299 Rupees up to 1,199 Rupees before add-on charges
 \
 **Part B \
-How to run Part B** \
+How to run Part B ?** \
 -python build_db.py <br>
 -python run_queries.py \
 -cp outputs/sql_q09_features.csv outputs/subscriber_features.csv (or Copy-Item on Windows) \
@@ -30,7 +30,7 @@ B-2 <br>
 Use UNION ALL when counting total category-ticket occurrences or preserving duplicates, and UNION when counting distinct entities.
 
 **Part C ** <br>
-**How to run Part C**  <br>
+**How to run Part C ?**  <br>
 -python part_c_stats.py <br>
 -pytest -q tests/test_charts.py | tee outputs/pytest_charts.txt <br>
 
@@ -50,6 +50,23 @@ Aimed at regional care leads, the city bar chart shows that average resolution t
 
 **C-4**
 For sending slow tickets to manual review, the 1.5 times interquartile range rule flags about 160 tickets. A stricter 3.0 times interquartile range rule flags only about 34 tickets, saving review effort but missing around 126 moderately slow tickets that could still point to stalled cases. Conversely, a looser 1.0 times interquartile range rule flags about 254 tickets, catching more slow cases at the cost of reviewing roughly 94 extra tickets.
+
+
+**Part D**<br>
+**How to run Part D? **  <br>
+python part_d_model.py <br>
+**D-1**<br>
+Cancellation reason (single-feature ROC-AUC around 1.000) and retention offer declined (around 0.923) are leaks because they get recorded during or after the cancellation flow, once churn is already happening or decided rather than beforehand. Adding them pushes test ROC-AUC from roughly 0.860 to 1.000. In production, a simple event-timestamp check against the prediction cutoff—plus flagging post-cancellation workflow fields—would catch them early.<br>
+**D-2**<br>
+I would ship logistic regression because it leads on cross-validated ROC-AUC (around 0.878, F1 around 0.545) with almost no gap between training accuracy (around 0.902) and cross-validated accuracy. I would drop the unpruned decision tree on entropy (CV ROC-AUC around 0.671, training accuracy 1.000) and the 100-tree random forest (CV ROC-AUC around 0.851, training accuracy 1.000) since both overfit heavily and score lower on CV ranking. Logistic regression gives up non-linear feature interactions, though it is fast and easy to explain.<br>
+**D-3**<br>
+For a retention call list, I would use balanced class weights because recall jumps to roughly 0.758 compared to about 0.348 with no adjustment, letting agents reach many more real churners. The catch is lower precision (around 0.373 vs. 0.657) and lower test accuracy (around 0.791 vs. 0.885), meaning more calls go to subscribers who would not have churned.<br>
+**D-4**<br>
+Picking the F1-optimal threshold (0.25, around 26,700 Rupees net value) instead of the net-value threshold (0.30, around 27,160 Rupees net value) costs roughly 460 Rupees across the 478 test subscribers. If outreach cost doubles from 500 Rupees to 1,000 Rupees per call, calling becomes much harder to justify and the best threshold on the tested grid moves up to 0.70 (around 8,880 Rupees net value), or higher beyond 0.70.<br>
+**D-5**<br>
+Monthly usage change carries a negative weight (around -0.94) and monthly charges carry a positive weight (around 0.90), so the team can send proactive check-ins when a customer's data usage drops sharply and review high-bill accounts for better plan fit or billing clarity. Neither coefficient proves cause and effect, since the weights only capture associations in past data rather than controlled retention tests.<br>
+
+
 
 
 
