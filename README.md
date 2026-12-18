@@ -67,7 +67,13 @@ Picking the F1-optimal threshold (0.25, around 26,700 Rupees net value) instead 
 Monthly usage change carries a negative weight (around -0.94) and monthly charges carry a positive weight (around 0.90), so the team can send proactive check-ins when a customer's data usage drops sharply and review high-bill accounts for better plan fit or billing clarity. Neither coefficient proves cause and effect, since the weights only capture associations in past data rather than controlled retention tests.<br>
 
 
-
+**Part E**<br>
+**How to run Part E? **  <br>
+python part_e_extract.py
+python rag.py
+python guards.py
+pytest -q tests/test_app.py | tee outputs/pytest_app.txt
+python part_e_queue.py
 
 
 
