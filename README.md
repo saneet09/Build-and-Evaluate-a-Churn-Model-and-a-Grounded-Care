@@ -69,11 +69,11 @@ Monthly usage change carries a negative weight (around -0.94) and monthly charge
 
 **Part E**<br>
 **How to run Part E? **  <br>
-python part_e_extract.py
-python rag.py
-python guards.py
-pytest -q tests/test_app.py | tee outputs/pytest_app.txt
-python part_e_queue.py
+python part_e_extract.py <br>
+python rag.py <br>
+python guards.py <br>
+pytest -q tests/test_app.py | tee outputs/pytest_app.txt <br>
+python part_e_queue.py <br>
 
 
 
